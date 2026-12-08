@@ -1,0 +1,43 @@
+Dataset,Task,Model,Best_Params,Threshold
+SSI,Regression,SVM,"{'model__C': 0.1, 'model__epsilon': 0.01}",
+SSI,Regression,XGBoost,"{'subsample': 0.7, 'reg_lambda': 5.0, 'min_child_weight': 5, 'max_depth': 3, 'learning_rate': 0.02, 'colsample_bytree': 0.85}",
+SSI,Regression,LSTM,"{'hidden_size': 64, 'lr': 0.001, 'dropout': 0.2}",
+SSI,Classification,SVM,"{'model__C': 5.0, 'model__gamma': 0.01}",0.45
+SSI,Classification,XGBoost,"{'subsample': 0.7, 'reg_lambda': 5.0, 'min_child_weight': 5, 'max_depth': 3, 'learning_rate': 0.02, 'colsample_bytree': 0.85, 'scale_pos_weight': 1.176}",0.5
+SSI,Classification,LSTM,"{'hidden_size': 64, 'lr': 0.001, 'dropout': 0.2}",0.5
+VCB,Regression,SVM,"{'model__C': 0.1, 'model__epsilon': 0.01}",
+VCB,Regression,XGBoost,"{'subsample': 0.7, 'reg_lambda': 5.0, 'min_child_weight': 5, 'max_depth': 3, 'learning_rate': 0.02, 'colsample_bytree': 0.85}",
+VCB,Regression,LSTM,"{'hidden_size': 64, 'lr': 0.001, 'dropout': 0.2}",
+VCB,Classification,SVM,"{'model__C': 5.0, 'model__gamma': 'scale'}",0.5
+VCB,Classification,XGBoost,"{'subsample': 0.85, 'reg_lambda': 1.0, 'min_child_weight': 5, 'max_depth': 5, 'learning_rate': 0.05, 'colsample_bytree': 0.7, 'scale_pos_weight': 1.123}",0.5
+VCB,Classification,LSTM,"{'hidden_size': 64, 'lr': 0.001, 'dropout': 0.2}",0.5
+STB,Regression,SVM,"{'model__C': 0.1, 'model__epsilon': 0.01}",
+STB,Regression,XGBoost,"{'subsample': 0.7, 'reg_lambda': 5.0, 'min_child_weight': 10, 'max_depth': 3, 'learning_rate': 0.02, 'colsample_bytree': 0.85}",
+STB,Regression,LSTM,"{'hidden_size': 64, 'lr': 0.001, 'dropout': 0.2}",
+STB,Classification,SVM,"{'model__C': 1.0, 'model__gamma': 0.01}",0.45
+STB,Classification,XGBoost,"{'subsample': 0.7, 'reg_lambda': 1.0, 'min_child_weight': 10, 'max_depth': 4, 'learning_rate': 0.05, 'colsample_bytree': 0.7, 'scale_pos_weight': 1.279}",0.5
+STB,Classification,LSTM,"{'hidden_size': 32, 'lr': 0.0005, 'dropout': 0.25}",0.5
+VNM,Regression,SVM,"{'model__C': 0.1, 'model__epsilon': 0.01}",
+VNM,Regression,XGBoost,"{'subsample': 0.7, 'reg_lambda': 5.0, 'min_child_weight': 10, 'max_depth': 3, 'learning_rate': 0.02, 'colsample_bytree': 0.85}",
+VNM,Regression,LSTM,"{'hidden_size': 64, 'lr': 0.001, 'dropout': 0.2}",
+VNM,Classification,SVM,"{'model__C': 5.0, 'model__gamma': 'scale'}",0.45
+VNM,Classification,XGBoost,"{'subsample': 0.7, 'reg_lambda': 5.0, 'min_child_weight': 5, 'max_depth': 3, 'learning_rate': 0.02, 'colsample_bytree': 0.85, 'scale_pos_weight': 1.238}",0.5
+VNM,Classification,LSTM,"{'hidden_size': 32, 'lr': 0.0005, 'dropout': 0.25}",0.5
+VRE,Regression,SVM,"{'model__C': 0.1, 'model__epsilon': 0.01}",
+VRE,Regression,XGBoost,"{'subsample': 0.7, 'reg_lambda': 5.0, 'min_child_weight': 5, 'max_depth': 3, 'learning_rate': 0.02, 'colsample_bytree': 0.85}",
+VRE,Regression,LSTM,"{'hidden_size': 64, 'lr': 0.001, 'dropout': 0.2}",
+VRE,Classification,SVM,"{'model__C': 0.5, 'model__gamma': 'scale'}",0.5
+VRE,Classification,XGBoost,"{'subsample': 0.7, 'reg_lambda': 5.0, 'min_child_weight': 10, 'max_depth': 3, 'learning_rate': 0.02, 'colsample_bytree': 0.85, 'scale_pos_weight': 1.127}",0.5
+VRE,Classification,LSTM,"{'hidden_size': 64, 'lr': 0.001, 'dropout': 0.2}",0.5
+VNINDEX,Regression,SVM,"{'model__C': 0.1, 'model__epsilon': 0.01}",
+VNINDEX,Regression,XGBoost,"{'subsample': 0.7, 'reg_lambda': 5.0, 'min_child_weight': 5, 'max_depth': 3, 'learning_rate': 0.02, 'colsample_bytree': 0.85}",
+VNINDEX,Regression,LSTM,"{'hidden_size': 32, 'lr': 0.0005, 'dropout': 0.25}",
+VNINDEX,Classification,SVM,"{'model__C': 1.0, 'model__gamma': 0.01}",0.55
+VNINDEX,Classification,XGBoost,"{'subsample': 0.7, 'reg_lambda': 1.0, 'min_child_weight': 1, 'max_depth': 4, 'learning_rate': 0.02, 'colsample_bytree': 0.7, 'scale_pos_weight': 0.792}",0.5
+VNINDEX,Classification,LSTM,"{'hidden_size': 64, 'lr': 0.001, 'dropout': 0.2}",0.5
+HNINDEX,Regression,SVM,"{'model__C': 0.1, 'model__epsilon': 0.01}",
+HNINDEX,Regression,XGBoost,"{'subsample': 0.7, 'reg_lambda': 1.0, 'min_child_weight': 1, 'max_depth': 4, 'learning_rate': 0.02, 'colsample_bytree': 0.7}",
+HNINDEX,Regression,LSTM,"{'hidden_size': 64, 'lr': 0.001, 'dropout': 0.2}",
+HNINDEX,Classification,SVM,"{'model__C': 1.0, 'model__gamma': 0.01}",0.55
+HNINDEX,Classification,XGBoost,"{'subsample': 0.85, 'reg_lambda': 1.0, 'min_child_weight': 10, 'max_depth': 3, 'learning_rate': 0.05, 'colsample_bytree': 0.85, 'scale_pos_weight': 0.732}",0.45
+HNINDEX,Classification,LSTM,"{'hidden_size': 32, 'lr': 0.0005, 'dropout': 0.25}",0.5
