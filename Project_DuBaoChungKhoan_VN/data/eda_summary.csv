@@ -1,0 +1,11 @@
+Dataset,Role,Start_Date,End_Date,Sessions,Duplicate_Dates,Missing_Pct (%),Close_Min,Close_Max,ADF_Close_p,Close_Stationary,ADF_Return_p,Return_Stationary,Return_Std (%),Return_Skew,Return_Kurtosis
+VNM,Sữa - Tiêu dùng (VNM) | Tập tham chiếu,2014-06-02,2026-12-14,3131,1,0.0,25.18,95.03,0.1402,False,0.0,True,1.484,0.202,3.642
+HPG,Sắt thép (HPG),2014-06-02,2026-12-14,3131,1,0.0,2.22,29.69,0.6499,False,3.12e-25,True,2.027,-0.022,1.834
+GAS,Dầu khí (GAS),2014-06-02,2026-12-14,3131,1,0.0,14.41,125.07,0.1988,False,3.43e-24,True,2.207,-0.05,2.215
+HVN,Hàng không (HVN),2017-01-03,2026-12-14,2476,1,0.0,6.79,38.25,0.1453,False,0.0,True,2.638,0.234,2.261
+SSI,Tập tham chiếu,2014-06-02,2026-12-14,3131,1,0.0,3.02,30.17,0.6042,False,0.0,True,2.31,-0.058,1.924
+VCB,Tập tham chiếu,2014-06-02,2026-12-14,3131,1,0.0,6.77,75.37,0.5055,False,0.0,True,1.76,0.053,2.904
+STB,Tập tham chiếu,2014-06-02,2026-12-14,3131,1,0.0,7.3,78.2,0.9932,False,0.0,True,2.293,0.037,1.645
+VRE,Tập tham chiếu,2017-11-06,2026-12-14,2271,1,0.0,15.55,46.69,0.0215,True,0.0,True,2.428,-0.015,1.458
+VNINDEX,Tập tham chiếu,2014-06-02,2026-12-14,3098,0,0.0,518.22,1927.94,0.7854,False,0.0,True,1.145,-0.89,4.944
+HNINDEX,Tập tham chiếu,2014-06-02,2026-12-14,3098,0,0.0,73.06,493.84,0.5496,False,4.31e-12,True,1.271,-0.873,4.959

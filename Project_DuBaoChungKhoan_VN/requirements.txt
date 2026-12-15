@@ -1,0 +1,12 @@
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+xgboost
+statsmodels
+torch
+ipykernel
+nbformat
+nbclient
+jupyter
