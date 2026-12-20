@@ -43,7 +43,7 @@ Dữ liệu giao dịch hàng ngày (`1D`) gồm 6 trường `Date, Open, High, 
 ### 2.2. Các phát hiện thống kê trọng yếu từ EDA
 - **Tính dừng:** Cả 4/4 cổ phiếu đại diện ngành (`VNM, HPG, GAS, HVN`) đều **không dừng** ở mức giá đóng cửa gốc (`p-value` từ `0.140` đến `0.650`), nhưng đạt trạng thái **dừng chặt chẽ** sau phép biến đổi sai phân logarit `Log-Return` (`p-value < 10^{-23}`).
 - **Phân tầng mức độ rủi ro theo ngành:** Độ biến động lợi suất ngày tăng dần đúng theo bản chất kinh tế từ ngành phòng thủ **Sữa `VNM` (`1.48%/ngày`)** → **Sắt thép `HPG` (`2.03%/ngày`)** → **Dầu khí `GAS` (`2.21%/ngày`)** → **Hàng không `HVN` (`2.64%/ngày`)**.
-- **Đuôi dày và cụm biến động:** Hệ số nhọn `Kurtosis > 1.8` trên cả 4 ngành phản ánh tần suất xuất hiện các phiên biến động cực đoan cao hơn phân phối chuẩn, tập trung dày đặc vào giai đoạn `2020–2022` (`results/figures/fig01_sector_prices_and_covid.png`, `fig02_sector_returns_and_adf.png`).
+- **Đuôi dày / Đuôi dài (*Fat Tails / Heavy Tails*) và cụm biến động:** So với phân phối chuẩn hình chuông (`Excess Kurtosis = 0`, chỉ `1.24%` quan sát vượt ngoài $\pm 2.5\sigma$), hệ số nhọn trên cả 4 ngành đều dương rõ rệt (`Kurtosis` từ `1.834` ở `HPG` đến `3.642` ở `VNM`). Hiện tượng *đuôi dày/kéo dài* này phản ánh xác suất xuất hiện các phiên biến động cực đoan (tăng trần/giảm sàn do cú sốc vĩ mô, tin đột biến, đại dịch `2020–2022`) cao hơn nhiều so với phân phối chuẩn — khẳng định cần dùng các mô hình phi tuyến (`XGBoost`, `LSTM`) kết hợp hàm mất mát bền vững ngoại lai (`SmoothL1` / `Huber`) thay vì giả định sai số chuẩn tuyến tính (`results/figures/fig01_sector_prices_and_covid.png`, `fig02_sector_returns_and_adf.png`).
 
 ---
 
@@ -56,17 +56,27 @@ Dữ liệu giao dịch hàng ngày (`1D`) gồm 6 trường `Date, Open, High, 
      $$\hat{P}_{t+1} = P_t \cdot \exp(\hat{r}_{t+1})$$
    - Nhánh phân loại gán nhãn nhị phân $y_{t+1} = \mathbb{I}(P_{t+1} > P_t)$.
 
-### 3.2. Thiết kế Hai Cấu hình Đặc trưng Đối chứng (*Ablation Design*)
+### 3.2. Thiết kế Hai Cấu hình Đặc trưng Đối chứng (*Ablation Design*: `28` Nội sinh vs `36` Đa biến)
 
-- **Cấu hình 1 — Không bao gồm biến ngoại sinh (`28` đặc trưng nội sinh):**
-  - *Nhóm động lượng & hội tụ phân kỳ (6 biến):* `MACD_norm`, `MACD_sig_norm`, `MACD_hist_norm` (chuẩn hóa chia cho `Close`), `RSI_14`, `stoch_k`, `stoch_d`.
-  - *Nhóm tỷ lệ trung bình trượt đa khung (12 biến):* `(Close / SMA_w) - 1` và `(Close / EMA_w) - 1` với $w \in \{7, 9, 10, 15, 30, 90\}$ phiên.
-  - *Nhóm tự hồi quy lợi suất (6 biến):* `ret_lag_0` đến `ret_lag_5`.
-  - *Nhóm biên độ phiên và dòng tiền khối lượng (4 biến):* `hl_range`, `oc_change`, `vol_ratio`, `obv_ratio`.
-- **Cấu hình 2 — Có bao gồm biến ngoại sinh (`36` đặc trưng đa biến = `28` nội sinh + `8` ngoại sinh):**
-  - *Thị trường nội địa (`VNINDEX`, khớp ngày $\le t$, 4 biến):* `vni_ret_0`, `vni_ret_5`, `vni_rsi_14`, `vni_sma15_ratio`.
-  - *Tỷ giá hối đoái (`USD/VND`, khớp ngày $\le t$, 1 biến):* `usdvnd_ret`.
-  - *Liên thị trường quốc tế (`GOLD`, `BRENT_OIL`, `SP500`, 3 biến):* `gold_ret`, `oil_ret`, `sp500_ret`. Do sàn HOSE đóng cửa lúc `14:45 (UTC+7)` ngày $t$ trong khi phiên giao dịch Hoa Kỳ cùng ngày lịch $t$ chỉ kết thúc vào rạng sáng ngày $t+1$ giờ Việt Nam, dữ liệu Mỹ được **dịch lùi `+1` ngày lịch** trước khi ghép `merge_asof(..., direction='backward')` và kiểm tra bằng điều kiện bất biến `us_date < vn_date` trên 100% mẫu quan sát.
+Bảng dưới đây liệt kê tường minh toàn bộ **`28` đặc trưng nội sinh** và **`8` đặc trưng ngoại sinh** (trích xuất từ `5` nguồn thị trường/vĩ mô: `4` đặc trưng từ `VN-Index` cộng `4` chuỗi log-return từ `USD/VND`, `Vàng`, `Dầu Brent`, `S&P 500`, tạo tổng cộng **`36` đầu vào**):
+
+| Nhóm nguồn | Số lượng | Danh sách đặc trưng cụ thể | Vai trò & Cơ chế căn chỉnh |
+| :--- | :---: | :--- | :--- |
+| **Nội sinh — Động lượng** | 6 | `MACD_norm`, `MACD_sig_norm`, `MACD_hist_norm`, `RSI_14`, `stoch_k`, `stoch_d` | Chuẩn hóa chia `Close`; bắt quá mua/quá bán & đảo chiều |
+| **Nội sinh — Trung bình trượt** | 12 | `(Close/SMA_w)-1` và `(Close/EMA_w)-1` với $w \in \{7, 9, 10, 15, 30, 90\}$ | Tỷ lệ không thứ nguyên, bất biến theo thang giá qua 10 năm |
+| **Nội sinh — Tự hồi quy lợi suất** | 6 | `ret_lag_0`, `ret_lag_1`, `ret_lag_2`, `ret_lag_3`, `ret_lag_4`, `ret_lag_5` | Chuỗi dừng $r_t = \ln(P_t / P_{t-1})$ |
+| **Nội sinh — Nến & Thanh khoản** | 4 | `hl_range`, `oc_change`, `vol_ratio`, `obv_ratio` | Biên độ dao động phiên và áp lực dòng tiền khối lượng |
+| **Ngoại sinh — `VN-Index`** | 4 | `vni_ret_0`, `vni_ret_5`, `vni_rsi_14`, `vni_sma15_ratio` | Thị trường nội địa, `merge_asof(..., direction='backward')` với ngày $\le t$ |
+| **Ngoại sinh — `USD/VND`** | 1 | `usdvnd_ret` | Tỷ giá ngoại hối, khớp lùi ngày $\le t$ |
+| **Ngoại sinh — Liên thị trường Mỹ** | 3 | `gold_ret` (`GC=F`), `oil_ret` (`BZ=F`), `sp500_ret` (`^GSPC`) | Dịch `+1 ngày lịch` trước `merge_asof` backward (`us_date < vn_date` trên 100% mẫu) |
+
+### 3.2b. Tách biệt Tường minh Hai Bài toán Dự báo (Hồi quy Giá vs Phân loại Xu hướng)
+1. **Bài toán 1 — Hồi quy Mức giá Đóng cửa (*Price Regression*):**
+   - Mục tiêu dự báo biến liên tục $r_{t+1} = \ln(P_{t+1}/P_t)$ rồi quy đổi ngược $\hat{P}_{t+1} = P_t \cdot \exp(\text{clip}(\hat{r}_{t+1}, -0.15, 0.15))$, đánh giá bằng `MAE`, `RMSE`, `MAPE (%)`, đối chứng trực tiếp với **Naive Baseline** ($\hat{P}_{t+1} = P_t$).
+2. **Bài toán 2 — Phân loại Xu hướng Biến động (*Trend Classification*, hỗ trợ khung Ngày `1D` và Tuần `5D`):**
+   - Định nghĩa nhãn nhị phân tường minh cho tầm dự báo $h \in \{1, 5\}$ phiên:
+     $$y^{(h)}_t = \begin{cases} 1 \text{ (Xu hướng Tăng)} & \text{nếu } P_{t+h} > P_t \iff r_{t \to t+h} > 0 \\ 0 \text{ (Không tăng / Giảm)} & \text{nếu } P_{t+h} \le P_t \iff r_{t \to t+h} \le 0 \end{cases}$$
+   - Đánh giá bằng `Accuracy`, `F1-score (weighted)`, `F1-Up (binary)` và `ROC-AUC`, đối chứng với **Majority Baseline** (không nhầm lẫn với thuật toán xác suất *Naive Bayes*). Với khung tuần ($h=5$), áp dụng khoảng cách ly **Purged Walk-Forward (`purge_gap = 5`)** giữa `Train / Val / Test` để chặn rò rỉ nhãn chồng lấn.
 
 ### 3.3. Phân chia Dữ liệu Bước nhảy (`2 năm → 1 năm`) và Kiến trúc Huấn luyện
 - **Rolling Window Walk-Forward (`results/figures/fig04_rolling_window_mechanism.png`):** Với mỗi năm kiểm thử $Y \in \{2017, \dots, 2026\}$, tập dữ liệu hai năm liền trước $[Y-2, Y-1]$ (~490–500 phiên) được chia tuần tự thành **85% đầu làm `Train` (~420 phiên)** và **15% cuối làm `Validation` (~75 phiên)**; toàn bộ năm $Y$ (~245–250 phiên) là tập **`Test`** độc lập.
@@ -146,7 +156,23 @@ Bảng dưới đây đối chiếu số liệu công bố gốc với kết qu�
 
 ---
 
-## 6. Kết luận và Khuyến nghị Cấu hình Mô hình
+## 6. Mở rộng Tối ưu Mô hình (Notebook 03) và Hệ thống Trực quan Real-time (`app.py`)
+
+### 6.1. Tối ưu Hồi quy (`t+1`) & Mở rộng Phân loại Xu hướng theo Tuần (`5D`)
+Kết quả từ `03_toi_uu_hoi_quy_va_phan_loai_nang_cao.ipynb` (`results_optimized/`) khẳng định hiệu quả rõ rệt khi khắc phục 4 nút thắt kỹ thuật:
+- **Tối ưu Hồi quy & Ổn định Phân loại (`t+1`):** Tinh gọn đa cộng tuyến (`28 → 15`, `36 → 23`), áp dụng `Huber/Pseudo-Huber`, ngưỡng ràng buộc an toàn và **`Pooled LSTM` gộp đa ngành** giúp giảm `MAPE` của `SVM` từ `1.804% → 1.460%`, `LSTM` từ `1.612% → 1.460%` (`F1` tăng `0.439 → 0.495`, `F1-Up` tăng `0.224 → 0.443`, `0/38` cửa sổ sập lớp), `XGBoost` thắng `Naive RMSE` ở `17/38` cửa sổ và **`Ensemble` đạt `MAPE = 1.455%`, `RMSE = 0.7534`** (ngoại sinh cải thiện `RMSE` đồng loạt trên `4/4` mô hình).
+- **Mở rộng Phân loại theo Tuần (`5 phiên`, `Purged Gap = 5`) & Lọc độ tin cậy nhân quả:** Trên khung `1D Causal Top-40% Conf` (hoàn toàn nhân quả tại thời điểm suy luận), `Ensemble` đạt `Accuracy = 52.72%` (`+1.85%` so với Baseline) và `LSTM` đạt `ROC-AUC = 0.5261`; trên khung tuần `5D Clear-Move (|r_5d| >= 2.0%)`, `SVM` đạt `Accuracy = 52.66%` (`+3.34%` so với Baseline `49.32%`), `F1 = 0.5103` và `F1-Up = 0.5383`.
+
+### 6.2. Hệ thống Ứng dụng Web Real-time & Dự báo (`app.py`)
+Ứng dụng web xây dựng bằng **Streamlit + Plotly + DNSE Live API** gồm 4 màn hình chức năng tách biệt:
+1. **Biểu đồ Chứng khoán Real-time:** bảng giá ticker trực tiếp (`VNINDEX, VNM, HPG, GAS, HVN`), biểu đồ nến Nhật tương tác đa khung (`1m, 5m, 15m, 30m, 1H, 1D, 1W`) tự động làm mới (*auto-refresh*), tích hợp khối lượng, `EMA/SMA/Bollinger Bands`, `RSI/MACD` và bảng vĩ mô quốc tế.
+2. **Bài toán 1 — Dự báo Giá (Hồi quy):** huấn luyện trực tiếp `XGBoost` và `PyTorch LSTM` trên cửa sổ 2 năm gần nhất để dự báo $\hat{P}_{t+1}$ và kiểm chứng trực quan 60 phiên gần nhất.
+3. **Bài toán 2 — Dự báo Xu hướng (Phân loại):** cho phép chuyển đổi giữa dự báo **theo ngày (`1D`)** và **theo tuần (`5D`)**, hiển thị xác suất $P(\text{Tăng})$ dạng đồng hồ trực quan và `Top 12 Feature Importance`.
+4. **EDA Đuôi dày (*Fat Tails*) & Đối chiếu VJOL 2025:** biểu đồ so sánh phân phối thực tế với phân phối chuẩn lý thuyết, bảng 36 đầu vào và đối chứng công bố 2025.
+
+---
+
+## 7. Kết luận và Khuyến nghị Cấu hình Mô hình
 
 1. **Đối với bài toán Dự báo mức giá đóng cửa (`Regression`):** Cấu hình **XGBoost kết hợp 28 đặc trưng kỹ thuật nội sinh** trên cơ chế bước nhảy `2 năm → 1 năm` cho hiệu quả tối ưu nhất (`MAPE` trung bình `1.463%` trên 4 ngành, `1.050%` trên ngành Sữa `VNM`), tránh được nhiễu đa chiều trên cửa sổ huấn luyện ngắn.
 2. **Đối với bài toán Dự báo xu hướng biến động (`Classification`):** Cấu hình **36 đặc trưng Đa biến (tích hợp biến ngoại sinh `VN-Index`, tỷ giá và hàng hóa quốc tế đã căn chỉnh múi giờ) kết hợp SVM hoặc XGBoost** mang lại độ cân bằng hai chiều Tăng/Giảm cao nhất (`F1-score` đạt `0.5145` với SVM và `0.5067` với XGBoost; riêng Hàng không `HVN` đạt `0.5338`, Sữa `VNM` đạt `0.5179`, Sắt thép `HPG` đạt `0.5165`, Dầu khí `GAS` đạt `0.5026`).

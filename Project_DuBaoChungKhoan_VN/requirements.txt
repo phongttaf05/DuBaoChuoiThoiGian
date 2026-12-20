@@ -10,3 +10,5 @@ ipykernel
 nbformat
 nbclient
 jupyter
+streamlit
+plotly

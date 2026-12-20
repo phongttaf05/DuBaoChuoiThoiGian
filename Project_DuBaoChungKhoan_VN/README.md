@@ -17,8 +17,10 @@ Project_DuBaoChungKhoan_VN/
 ├── README.md                                  # Tổng quan dự án và hướng dẫn tái lập thực nghiệm
 ├── requirements.txt                           # Danh sách các gói thư viện Python cần thiết
 ├── BAO_CAO_NGHIEN_CUU.md                      # Báo cáo khoa học tổng hợp toàn bộ phương pháp và kết quả
+├── app.py                                     # Ứng dụng Web Real-time & Dự báo (Streamlit + Plotly + DNSE Live API)
 ├── 01_thu_thap_va_eda_nhom_nganh.ipynb        # Notebook 01: Thu thập, làm sạch dữ liệu và Phân tích khám phá (EDA)
 ├── 02_mo_hinh_va_so_sanh_thuc_nghiem.ipynb    # Notebook 02: Tiền xử lý, Rolling Window 2->1, Huấn luyện & So sánh
+├── 03_toi_uu_hoi_quy_va_phan_loai_nang_cao.ipynb # Notebook 03: Tối ưu Hồi quy (KT 1-3) & Phân loại Nâng cao (KT 4)
 ├── data/
 │   ├── raw/                                   # Dữ liệu OHLCV gốc (2014-06 -> 2026-12)
 │   ├── clean/                                 # Dữ liệu OHLCV sau làm sạch (0% giá trị khuyết)
@@ -32,6 +34,14 @@ Project_DuBaoChungKhoan_VN/
     ├── sector_exog_ablation_mean.csv          # Đối chứng Không ngoại sinh vs Có ngoại sinh trung bình 4 nhóm ngành
     ├── paper_benchmark_comparison.csv         # Đối chiếu với tập dữ liệu và kết quả công bố của nghiên cứu tham chiếu
     └── figures/                               # Bộ 8 biểu đồ phân tích trực quan (PNG độ phân giải cao)
+└── results_optimized/
+    ├── expA_before_vs_after_nb02.csv          # Đối chiếu Trước (NB02) vs Sau tối ưu (NB03 - Kỹ thuật 1+2+3)
+    ├── expA_by_sector_comparison.csv          # Chi tiết Không ngoại sinh vs Có ngoại sinh tinh gọn theo ngành
+    ├── expA_t1_no_exog_per_window.csv         # Kết quả từng năm (t+1) - Không ngoại sinh tinh gọn (15 biến)
+    ├── expA_t1_with_exog_per_window.csv       # Kết quả từng năm (t+1) - Có ngoại sinh tinh gọn (23 biến)
+    ├── expB_tech4_classification_summary.csv  # Tổng hợp 5 kịch bản Phân loại Kỹ thuật 4 (Purged Walk-Forward)
+    ├── expB_tech4_per_window.csv              # Kết quả từng cửa sổ cho 4 kịch bản mở rộng Kỹ thuật 4
+    └── figures/                               # Bộ 3 biểu đồ đánh giá tối ưu (fig09 - fig11)
 ```
 
 ---
@@ -48,10 +58,18 @@ Project_DuBaoChungKhoan_VN/
 3. Mở và chạy lần lượt từng ô (*Run All*) trong:
    - `01_thu_thap_va_eda_nhom_nganh.ipynb`
    - `02_mo_hinh_va_so_sanh_thuc_nghiem.ipynb`
+   - `03_toi_uu_hoi_quy_va_phan_loai_nang_cao.ipynb` *(tùy chọn mở rộng: tối ưu hồi quy bằng Kỹ thuật 1–3 & phân loại đa phiên / lọc nhiễu bằng Kỹ thuật 4)*
 
 *(Chế độ mặc định `FORCE_DOWNLOAD = False` ưu tiên nạp dữ liệu đã lưu trong `data/raw/` và `data/macro/` để đảm bảo tái lập chính xác 100% số liệu; chuyển `FORCE_DOWNLOAD = True` khi cần cập nhật dữ liệu mới nhất từ API).*
 
-### 2. Chạy trên Google Colab
+### 2. Chạy Ứng dụng Trực quan Real-time & Dự báo (`app.py`)
+```powershell
+cd Project_DuBaoChungKhoan_VN
+..\.venv\Scripts\streamlit.exe run app.py
+```
+Ứng dụng gồm 5 tab độc lập: **Dashboard & Dự báo 1 Tuần tới (`t+1 → t+5`, Direct Multi-Step `XGBoost` & Multi-Output `LSTM` kèm dải bất định `±1σ / ±1.96σ` và bảng tổng quan 4 nhóm ngành)**, Biểu đồ nến chứng khoán **Real-time** (`1m, 5m, 15m, 30m, 1H, 1D, 1W` trực tiếp từ API DNSE), **Bài toán Hồi quy giá (`t+1` & `t+1 → t+5`)**, **Bài toán Phân loại xu hướng (theo tuần `5D` & theo ngày `1D`)**, và **EDA Đuôi dày / Đối chiếu VJOL 2025**.
+
+### 3. Chạy trên Google Colab
 Upload 2 file `.ipynb` cùng thư mục `data/` lên Google Colab và chạy trực tiếp theo thứ tự `01` → `02`.
 
 ---
