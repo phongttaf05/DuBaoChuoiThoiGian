@@ -450,7 +450,7 @@ def load_daily_feature_frame(symbol: str, include_exog: bool = True):
 def load_daily_with_features(symbol: str, include_exog: bool = True, horizon: int = 1):
     feat_ready, feature_cols, _ = load_daily_feature_frame(symbol, include_exog=include_exog)
     if feat_ready.empty:
-        return pd.DataFrame(), [], None
+        return pd.DataFrame(), [], None, pd.DataFrame()
     latest_ready = feat_ready.tail(1).copy()
     feat = feat_ready.copy()
     c = feat["Close"]
@@ -459,7 +459,7 @@ def load_daily_with_features(symbol: str, include_exog: bool = True, horizon: in
     feat["target_trend"] = (feat["target_close"] > c).astype(float)
     train_df = feat.dropna(subset=["target_close", "target_return", "target_trend"]).reset_index(drop=True)
     train_df["target_trend"] = train_df["target_trend"].astype(int)
-    return train_df, feature_cols, latest_ready
+    return train_df, feature_cols, latest_ready, feat_ready
 
 
 class FastStockLSTM(nn.Module):
@@ -678,11 +678,12 @@ def run_live_1week_pipeline(symbol: str, include_exog: bool, include_svm: bool):
     te_curr = df_test["Close"].values
     for h in horizons:
         y_true_c = df_test[f"tgt_close_{h}"].values
+        ens_te_ret = (xgb_te_rets[h] + lstm_te_rets[h] + svm_te_rets[h]) / 3.0 if include_svm else 0.5 * (xgb_te_rets[h] + lstm_te_rets[h])
         preds_h = {
             "Naive": te_curr.copy(),
             "XGBoost": te_curr * np.exp(xgb_te_rets[h]),
             "LSTM": te_curr * np.exp(lstm_te_rets[h]),
-            "Ensemble": te_curr * np.exp(0.5 * (xgb_te_rets[h] + lstm_te_rets[h])),
+            "Ensemble": te_curr * np.exp(ens_te_ret),
         }
         if include_svm:
             preds_h["SVM"] = te_curr * np.exp(svm_te_rets[h])
@@ -798,7 +799,7 @@ def run_4sector_weekly_overview(include_exog: bool):
 @st.cache_data(ttl=300, show_spinner=False)
 def run_live_regression_pipeline(symbol: str, include_exog: bool, include_svm: bool):
     """Huấn luyện trên cửa sổ 2 năm gần nhất (Hồi quy t+1) & dự báo phiên kế tiếp."""
-    df_all, fcols, latest_row = load_daily_with_features(symbol, include_exog=include_exog, horizon=1)
+    df_all, fcols, latest_row, feat_ready = load_daily_with_features(symbol, include_exog=include_exog, horizon=1)
     if len(df_all) < 350 or latest_row is None or latest_row.empty:
         return None
 
@@ -834,7 +835,7 @@ def run_live_regression_pipeline(symbol: str, include_exog: bool, include_svm: b
 
     lb = 15
     s_te = make_seq(np.vstack([X_va[-(lb - 1):], X_te]), lb)
-    s_live = np.vstack([X_te[-(lb - 1):], X_live])[np.newaxis, :, :]
+    s_live = sc.transform(feat_ready[fcols].tail(lb).values)[np.newaxis, :, :].astype(np.float32)
     lstm_te_ret, lstm_live_ret = fit_and_predict_lstm(X_tr, y_tr, X_va, y_va, [s_te, s_live], task="regression", lookback=lb)
     preds_60["LSTM"] = te_curr * np.exp(np.clip(lstm_te_ret, -0.15, 0.15))
     next_preds["LSTM"] = float(live_close * np.exp(np.clip(lstm_live_ret[0], -0.15, 0.15)))
@@ -869,7 +870,7 @@ def run_live_regression_pipeline(symbol: str, include_exog: bool, include_svm: b
 @st.cache_data(ttl=300, show_spinner=False)
 def run_live_classification_pipeline(symbol: str, include_exog: bool, horizon: int, include_svm: bool):
     """Huấn luyện trên cửa sổ 2 năm gần nhất (Phân loại 1D / 5D có Purged Gap)."""
-    df_all, fcols, latest_row = load_daily_with_features(symbol, include_exog=include_exog, horizon=horizon)
+    df_all, fcols, latest_row, feat_ready = load_daily_with_features(symbol, include_exog=include_exog, horizon=horizon)
     if len(df_all) < 350 or latest_row is None or latest_row.empty:
         return None
 
@@ -938,7 +939,7 @@ def run_live_classification_pipeline(symbol: str, include_exog: bool, horizon: i
     lb = 15
     s_va = make_seq(np.vstack([X_tr[-(lb - 1):], X_va]), lb)
     s_te = make_seq(np.vstack([X_va[-(lb - 1):], X_te]), lb)
-    s_live = np.vstack([X_te[-(lb - 1):], X_live])[np.newaxis, :, :]
+    s_live = sc.transform(feat_ready[fcols].tail(lb).values)[np.newaxis, :, :].astype(np.float32)
     lv_out, lt_out, ll_out = fit_and_predict_lstm(X_tr, y_tr, X_va, y_va, [s_va, s_te, s_live], task="classification", lookback=lb)
     vp_l = 1.0 / (1.0 + np.exp(-np.clip(lv_out, -20, 20)))
     tp_l = 1.0 / (1.0 + np.exp(-np.clip(lt_out, -20, 20)))
