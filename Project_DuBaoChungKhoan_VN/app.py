@@ -1143,7 +1143,7 @@ if page == PAGES[0]:
                         },
                     )
                 )
-                g_fig.update_layout(height=195, margin=dict(l=18, r=18, t=42, b=5))
+                g_fig.update_layout(height=220, margin=dict(l=18, r=18, t=68, b=5))
                 st.plotly_chart(g_fig, use_container_width=True, config=PLOT_CFG)
 
                 st.markdown("##### 📅 5 phiên kế tiếp (t+1 → t+5)")
@@ -1520,7 +1520,7 @@ if page == PAGES[3]:
                             },
                         )
                     )
-                    g_fig.update_layout(height=210, margin=dict(l=18, r=18, t=35, b=5))
+                    g_fig.update_layout(height=225, margin=dict(l=18, r=18, t=58, b=5))
                     st.plotly_chart(g_fig, use_container_width=True, config=PLOT_CFG)
 
         c_m, c_fi = st.columns([1.05, 1.35])
