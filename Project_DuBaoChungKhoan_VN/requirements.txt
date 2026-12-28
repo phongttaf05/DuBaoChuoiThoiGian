@@ -10,5 +10,6 @@ ipykernel
 nbformat
 nbclient
 jupyter
-streamlit
+streamlit>=1.52
+joblib
 plotly
