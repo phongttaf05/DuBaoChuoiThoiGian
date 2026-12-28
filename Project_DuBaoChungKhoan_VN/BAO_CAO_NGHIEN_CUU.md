@@ -27,23 +27,23 @@ Dữ liệu giao dịch hàng ngày (`1D`) gồm 6 trường `Date, Open, High, 
 
 | Mã | Nhóm ngành / Vai trò | Giai đoạn dữ liệu | Số phiên | Giá thấp–cao nhất | `ADF p-value` (Giá gốc) | `ADF p-value` (Log-Return) | Độ lệch chuẩn Return ngày | Kurtosis |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`VNM`** | **Sữa – Tiêu dùng** *(Phòng thủ / Tham chiếu)* | `2014-06 → 2026-12` | 3.131 | 25,18 – 95,03 | 0.1402 *(Không dừng)* | `0.00` *(Dừng)* | **1.484%** | 3.642 |
-| **`HPG`** | **Sắt thép** *(Chu kỳ công nghiệp)* | `2014-06 → 2026-12` | 3.131 | 2,22 – 29,69 | 0.6499 *(Không dừng)* | `3.1e-25` *(Dừng)* | **2.027%** | 1.834 |
-| **`GAS`** | **Dầu khí** *(Năng lượng)* | `2014-06 → 2026-12` | 3.131 | 14,41 – 125,07 | 0.1988 *(Không dừng)* | `3.4e-24` *(Dừng)* | **2.207%** | 2.215 |
-| **`HVN`** | **Hàng không** *(Nhạy cú sốc dịch bệnh)* | `2017-01 → 2026-12` | 2.476 | 6,79 – 38,25 | 0.1453 *(Không dừng)* | `0.00` *(Dừng)* | **2.638%** | 2.261 |
-| `SSI` | Tập tham chiếu *(Chứng khoán)* | `2014-06 → 2026-12` | 3.131 | 3,02 – 30,17 | 0.6042 *(Không dừng)* | `0.00` *(Dừng)* | 2.310% | 1.924 |
-| `VCB` | Tập tham chiếu *(Ngân hàng)* | `2014-06 → 2026-12` | 3.131 | 6,77 – 75,37 | 0.5055 *(Không dừng)* | `0.00` *(Dừng)* | 1.760% | 2.904 |
-| `STB` | Tập tham chiếu *(Ngân hàng)* | `2014-06 → 2026-12` | 3.131 | 7,30 – 78,20 | 0.9932 *(Không dừng)* | `0.00` *(Dừng)* | 2.293% | 1.645 |
-| `VRE` | Tập tham chiếu *(BĐS bán lẻ)* | `2017-11 → 2026-12` | 2.271 | 15,55 – 46,69 | 0.0215 *(Dừng yếu)* | `0.00` *(Dừng)* | 2.428% | 1.458 |
-| `VNINDEX` | Chỉ số sàn HOSE *(Ngoại sinh & Tham chiếu)* | `2014-06 → 2026-12` | 3.098 | 518,22 – 1.927,94 | 0.7854 *(Không dừng)* | `0.00` *(Dừng)* | 1.145% | 4.944 |
-| `HNINDEX` | Chỉ số sàn HNX *(Tham chiếu)* | `2014-06 → 2026-12` | 3.098 | 73,06 – 493,84 | 0.5496 *(Không dừng)* | `4.3e-12` *(Dừng)* | 1.271% | 4.959 |
+| **`VNM`** | **Sữa – Tiêu dùng** *(Phòng thủ / Tham chiếu)* | `2014-06 → 2026-12` | 3.136 | 24,48 – 92,38 | 0.1390 *(Không dừng)* | `0.00` *(Dừng)* | **1.485%** | 3.633 |
+| **`HPG`** | **Sắt thép** *(Chu kỳ công nghiệp)* | `2014-06 → 2026-12` | 3.136 | 2,22 – 29,69 | 0.6388 *(Không dừng)* | `3.0e-25` *(Dừng)* | **2.026%** | 1.837 |
+| **`GAS`** | **Dầu khí** *(Năng lượng)* | `2014-06 → 2026-12` | 3.136 | 14,41 – 125,07 | 0.1941 *(Không dừng)* | `3.3e-24` *(Dừng)* | **2.206%** | 2.221 |
+| **`HVN`** | **Hàng không** *(Nhạy cú sốc dịch bệnh)* | `2017-01 → 2026-12` | 2.481 | 6,79 – 38,25 | 0.1409 *(Không dừng)* | `0.00` *(Dừng)* | **2.636%** | 2.264 |
+| `SSI` | Tập tham chiếu *(Chứng khoán)* | `2014-06 → 2026-12` | 3.136 | 3,02 – 30,17 | 0.5927 *(Không dừng)* | `0.00` *(Dừng)* | 2.309% | 1.929 |
+| `VCB` | Tập tham chiếu *(Ngân hàng)* | `2014-06 → 2026-12` | 3.136 | 6,77 – 75,37 | 0.4850 *(Không dừng)* | `0.00` *(Dừng)* | 1.760% | 2.903 |
+| `STB` | Tập tham chiếu *(Ngân hàng)* | `2014-06 → 2026-12` | 3.136 | 7,30 – 78,20 | 0.9896 *(Không dừng)* | `0.00` *(Dừng)* | 2.291% | 1.649 |
+| `VRE` | Tập tham chiếu *(BĐS bán lẻ)* | `2017-11 → 2026-12` | 2.276 | 15,55 – 46,69 | 0.0243 *(Dừng yếu)* | `0.00` *(Dừng)* | 2.427% | 1.457 |
+| `VNINDEX` | Chỉ số sàn HOSE *(Ngoại sinh & Tham chiếu)* | `2014-06 → 2026-12` | 3.103 | 518,22 – 1.927,94 | 0.7503 *(Không dừng)* | `0.00` *(Dừng)* | 1.144% | 4.944 |
+| `HNINDEX` | Chỉ số sàn HNX *(Tham chiếu)* | `2014-06 → 2026-12` | 3.103 | 73,06 – 493,84 | 0.5660 *(Không dừng)* | `3.0e-12` *(Dừng)* | 1.271% | 4.943 |
 
 *(Nguồn dữ liệu vĩ mô quốc tế từ Yahoo Finance: Giá Vàng `GC=F`, Giá Dầu thô Brent `BZ=F`, Chỉ số `S&P 500 ^GSPC` và Tỷ giá `USD/VND`).*
 
 ### 2.2. Các phát hiện thống kê trọng yếu từ EDA
-- **Tính dừng:** Cả 4/4 cổ phiếu đại diện ngành (`VNM, HPG, GAS, HVN`) đều **không dừng** ở mức giá đóng cửa gốc (`p-value` từ `0.140` đến `0.650`), nhưng đạt trạng thái **dừng chặt chẽ** sau phép biến đổi sai phân logarit `Log-Return` (`p-value < 10^{-23}`).
-- **Phân tầng mức độ rủi ro theo ngành:** Độ biến động lợi suất ngày tăng dần đúng theo bản chất kinh tế từ ngành phòng thủ **Sữa `VNM` (`1.48%/ngày`)** → **Sắt thép `HPG` (`2.03%/ngày`)** → **Dầu khí `GAS` (`2.21%/ngày`)** → **Hàng không `HVN` (`2.64%/ngày`)**.
-- **Đuôi dày / Đuôi dài (*Fat Tails / Heavy Tails*) và cụm biến động:** So với phân phối chuẩn hình chuông (`Excess Kurtosis = 0`, chỉ `1.24%` quan sát vượt ngoài $\pm 2.5\sigma$), hệ số nhọn trên cả 4 ngành đều dương rõ rệt (`Kurtosis` từ `1.834` ở `HPG` đến `3.642` ở `VNM`). Hiện tượng *đuôi dày/kéo dài* này phản ánh xác suất xuất hiện các phiên biến động cực đoan (tăng trần/giảm sàn do cú sốc vĩ mô, tin đột biến, đại dịch `2020–2022`) cao hơn nhiều so với phân phối chuẩn — khẳng định cần dùng các mô hình phi tuyến (`XGBoost`, `LSTM`) kết hợp hàm mất mát bền vững ngoại lai (`SmoothL1` / `Huber`) thay vì giả định sai số chuẩn tuyến tính (`results/figures/fig01_sector_prices_and_covid.png`, `fig02_sector_returns_and_adf.png`).
+- **Tính dừng:** Cả 4/4 cổ phiếu đại diện ngành (`VNM, HPG, GAS, HVN`) đều **không dừng** ở mức giá đóng cửa gốc (`p-value` từ `0.139` đến `0.639`), nhưng đạt trạng thái **dừng chặt chẽ** sau phép biến đổi sai phân logarit `Log-Return` (`p-value < 10^{-23}`).
+- **Phân tầng mức độ rủi ro theo ngành:** Độ biến động lợi suất ngày tăng dần đúng theo bản chất kinh tế từ ngành phòng thủ **Sữa `VNM` (`1.49%/ngày`)** → **Sắt thép `HPG` (`2.03%/ngày`)** → **Dầu khí `GAS` (`2.21%/ngày`)** → **Hàng không `HVN` (`2.64%/ngày`)**.
+- **Đuôi dày / Đuôi dài (*Fat Tails / Heavy Tails*) và cụm biến động:** So với phân phối chuẩn hình chuông (`Excess Kurtosis = 0`, chỉ `1.24%` quan sát vượt ngoài $\pm 2.5\sigma$), hệ số nhọn trên cả 4 ngành đều dương rõ rệt (`Kurtosis` từ `1.837` ở `HPG` đến `3.633` ở `VNM`). Hiện tượng *đuôi dày/kéo dài* này phản ánh xác suất xuất hiện các phiên biến động cực đoan (tăng trần/giảm sàn do cú sốc vĩ mô, tin đột biến, đại dịch `2020–2022`) cao hơn nhiều so với phân phối chuẩn — khẳng định cần dùng các mô hình phi tuyến (`XGBoost`, `LSTM`) kết hợp hàm mất mát bền vững ngoại lai (`SmoothL1` / `Huber`) thay vì giả định sai số chuẩn tuyến tính (`results/figures/fig01_sector_prices_and_covid.png`, `fig02_sector_returns_and_adf.png`).
 
 ---
 
@@ -67,8 +67,8 @@ Bảng dưới đây liệt kê tường minh toàn bộ **`28` đặc trưng n�
 | **Nội sinh — Tự hồi quy lợi suất** | 6 | `ret_lag_0`, `ret_lag_1`, `ret_lag_2`, `ret_lag_3`, `ret_lag_4`, `ret_lag_5` | Chuỗi dừng $r_t = \ln(P_t / P_{t-1})$ |
 | **Nội sinh — Nến & Thanh khoản** | 4 | `hl_range`, `oc_change`, `vol_ratio`, `obv_ratio` | Biên độ dao động phiên và áp lực dòng tiền khối lượng |
 | **Ngoại sinh — `VN-Index`** | 4 | `vni_ret_0`, `vni_ret_5`, `vni_rsi_14`, `vni_sma15_ratio` | Thị trường nội địa, `merge_asof(..., direction='backward')` với ngày $\le t$ |
-| **Ngoại sinh — `USD/VND`** | 1 | `usdvnd_ret` | Tỷ giá ngoại hối, khớp lùi ngày $\le t$ |
-| **Ngoại sinh — Liên thị trường Mỹ** | 3 | `gold_ret` (`GC=F`), `oil_ret` (`BZ=F`), `sp500_ret` (`^GSPC`) | Dịch `+1 ngày lịch` trước `merge_asof` backward (`us_date < vn_date` trên 100% mẫu) |
+| **Ngoại sinh — `USD/VND`** | 1 | `usdvnd_ret` | Hiệu chỉnh ngày theo giờ London, rồi dịch `+1 ngày lịch`: nến ngày $t$ chỉ chốt sau giờ đóng cửa Việt Nam nên chỉ dùng được từ $t+1$ |
+| **Ngoại sinh — Liên thị trường Mỹ** | 3 | `gold_ret` (`GC=F`), `oil_ret` (`BZ=F`), `sp500_ret` (`^GSPC`) | Dịch `+1 ngày lịch` trước `merge_asof` backward (`src_date < vn_date` trên 100% mẫu) |
 
 ### 3.2b. Tách biệt Tường minh Hai Bài toán Dự báo (Hồi quy Giá vs Phân loại Xu hướng)
 1. **Bài toán 1 — Hồi quy Mức giá Đóng cửa (*Price Regression*):**
@@ -95,47 +95,67 @@ Bảng dưới đây liệt kê tường minh toàn bộ **`28` đặc trưng n�
 
 ### 4.1. Tổng hợp Trung bình trên 4 Nhóm ngành (`VNM, HPG, GAS, HVN`)
 
-| Mô hình | MAE<br>(`Không 28` → `Có 36`) | RMSE<br>(`Không 28` → `Có 36`) | MAPE (%)<br>(`Không 28` → `Có 36`) | Accuracy<br>(`Không 28` → `Có 36`) | F1-score<br>(`Không 28` → `Có 36`) | F1-Up<br>(`Không 28` → `Có 36`) | `Delta F1` |
+Mỗi ô ghi kết quả theo thứ tự `Không ngoại sinh (28) → Có ngoại sinh (36)`.
+
+| Mô hình | MAE | RMSE | MAPE (%) | Accuracy | F1-score | F1-Up | `Delta F1` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Baseline** | `0.5394` | `0.7527` | `1.4495%` | `0.5329` | `0.3722` | `0.0771` | `0.0000` |
-| **SVM** | `0.6641 → 0.6641` | `0.8848 →` **0.8793** | `1.7899 → 1.8043` | `0.5162 →` **0.5188** | `0.5114 →` **0.5145** | `0.4614 →` **0.4729** | **+0.0030** |
-| **XGBoost** | **0.5442** `→ 0.5466` | **0.7568** `→ 0.7600` | **1.4634** `→ 1.4692` | `0.5204 →` **0.5253** | `0.4927 →` **0.5067** | `0.3888 →` **0.4203** | **+0.0140** |
-| **LSTM** | `0.5892 → 0.6038` | `0.8173 →` **0.8167** | `1.5716 → 1.6123` | **0.5369** `→ 0.5284` | `0.4343 →` **0.4386** | `0.1875 →` **0.2243** | **+0.0043** |
+| **Baseline** | `0.5339` | `0.7453` | `1.4484` | `0.5328` | `0.3722` | `0.0771` | – |
+| **SVM** | `0.6576 → 0.6569` | `0.8762 → 0.8717` | `1.7889 → 1.7982` | `0.5161 → 0.5154` | `0.5114 → 0.5113` | `0.4611 → 0.4612` | `-0.0002` |
+| **XGBoost** | `0.5387 → 0.5427` | `0.7491 → 0.7538` | `1.4624 → 1.4715` | `0.5207 → 0.5312` | `0.4963 → 0.5026` | `0.4027 → 0.3822` | `+0.0063` |
+| **LSTM** | `0.5830 → 0.5892` | `0.8091 → 0.8010` | `1.5695 → 1.5949` | `0.5370 → 0.5307` | `0.4343 → 0.4371` | `0.1875 → 0.2278` | `+0.0028` |
+
+Để có mốc so sánh cho `F1-score`: đoán ngẫu nhiên 50/50 trên đúng 38 cửa sổ kiểm thử này đạt **`0.501`**. `Majority Baseline` có `F1-score` thấp (`0.372`) chỉ vì nó luôn đoán một lớp, nên vượt qua mốc đó chưa nói lên khả năng dự báo.
 
 ### 4.2. Phân tích Chi tiết theo Từng Nhóm ngành
 
 | Nhóm ngành | Mô hình | MAPE (%) Không (28) | MAPE (%) Có (36) | `Delta MAPE` *(Âm = Tốt lên)* | F1 Không (28) | F1 Có (36) | `Delta F1` *(Dương = Tốt lên)* | F1-Up (`Không` → `Có`) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Sữa (`VNM`)** | Baseline | 1.0422 | 1.0422 | 0.0000% | 0.3769 | 0.3769 | 0.0000 | `0.059 → 0.059` |
-| | SVM | **1.3161** | 1.3288 | +0.0127% | **0.5205** | 0.5179 | -0.0026 | `0.457 → 0.472` |
-| | XGBoost | 1.0499 | **1.0487** | **-0.0012%** | 0.5004 | **0.5010** | **+0.0006** | `0.396 → 0.439` |
-| | LSTM | **1.1307** | 1.1926 | +0.0619% | 0.4147 | **0.4267** | **+0.0120** | `0.139 → 0.142` |
-| **Sắt thép (`HPG`)** | Baseline | 1.4598 | 1.4598 | 0.0000% | 0.3304 | 0.3304 | 0.0000 | `0.117 → 0.117` |
-| | SVM | **1.7868** | 1.8495 | +0.0627% | 0.5141 | **0.5165** | **+0.0023** | `0.468 → 0.477` |
-| | XGBoost | **1.4765** | 1.4788 | +0.0023% | 0.4672 | **0.4894** | **+0.0222** | `0.341 → 0.385` |
-| | LSTM | **1.5394** | 1.5986 | +0.0592% | **0.4519** | 0.4215 | -0.0304 | `0.205 → 0.261` |
-| **Dầu khí (`GAS`)** | Baseline | 1.5157 | 1.5157 | 0.0000% | 0.3677 | 0.3677 | 0.0000 | `0.132 → 0.132` |
-| | SVM | 1.8601 | **1.8375** | **-0.0227%** | 0.4815 | **0.4913** | **+0.0098** | `0.466 → 0.499` |
-| | XGBoost | **1.5270** | 1.5453 | +0.0184% | 0.4980 | **0.5026** | **+0.0046** | `0.451 → 0.450` |
-| | LSTM | **1.6422** | 1.6971 | +0.0549% | 0.4236 | **0.4525** | **+0.0290** | `0.242 → 0.274` |
-| **Hàng không (`HVN`)** | Baseline | 1.7801 | 1.7801 | 0.0000% | 0.4139 | 0.4139 | 0.0000 | `0.000 → 0.000` |
-| | SVM | **2.1966** | 2.2015 | +0.0048% | 0.5296 | **0.5322** | **+0.0026** | `0.455 → 0.444` |
-| | XGBoost | **1.8004** | 1.8040 | +0.0036% | 0.5052 | **0.5338** | **+0.0287** | `0.366 → 0.407` |
-| | LSTM | 1.9739 | **1.9607** | **-0.0132%** | 0.4471 | **0.4536** | **+0.0065** | `0.163 → 0.220` |
+| **Sữa (`VNM`)** | Baseline | 1.0424 | 1.0424 | +0.0000% | 0.3765 | 0.3765 | +0.0000 | `0.059 → 0.059` |
+|  | SVM | 1.3160 | 1.3134 | -0.0026% | 0.5186 | 0.5076 | -0.0109 | `0.454 → 0.455` |
+|  | XGBoost | 1.0499 | 1.0480 | -0.0020% | 0.5148 | 0.4934 | -0.0214 | `0.452 → 0.381` |
+|  | LSTM | 1.1307 | 1.1694 | +0.0387% | 0.4142 | 0.4209 | +0.0067 | `0.139 → 0.120` |
+| **Sắt thép (`HPG`)** | Baseline | 1.4593 | 1.4593 | +0.0000% | 0.3309 | 0.3309 | +0.0000 | `0.117 → 0.117` |
+|  | SVM | 1.7861 | 1.8281 | +0.0419% | 0.5149 | 0.5134 | -0.0015 | `0.468 → 0.472` |
+|  | XGBoost | 1.4761 | 1.4771 | +0.0010% | 0.4674 | 0.4966 | +0.0292 | `0.341 → 0.393` |
+|  | LSTM | 1.5388 | 1.5947 | +0.0560% | 0.4523 | 0.4432 | -0.0091 | `0.205 → 0.297` |
+| **Dầu khí (`GAS`)** | Baseline | 1.5122 | 1.5122 | +0.0000% | 0.3673 | 0.3673 | +0.0000 | `0.132 → 0.132` |
+|  | SVM | 1.8585 | 1.8514 | -0.0071% | 0.4824 | 0.4930 | +0.0106 | `0.468 → 0.468` |
+|  | XGBoost | 1.5234 | 1.5509 | +0.0275% | 0.4978 | 0.4954 | -0.0024 | `0.452 → 0.371` |
+|  | LSTM | 1.6383 | 1.6673 | +0.0290% | 0.4237 | 0.4360 | +0.0123 | `0.243 → 0.288` |
+| **Hàng không (`HVN`)** | Baseline | 1.7797 | 1.7797 | +0.0000% | 0.4139 | 0.4139 | +0.0000 | `0.000 → 0.000` |
+|  | SVM | 2.1950 | 2.1997 | +0.0048% | 0.5298 | 0.5310 | +0.0011 | `0.455 → 0.449` |
+|  | XGBoost | 1.8000 | 1.8100 | +0.0100% | 0.5052 | 0.5250 | +0.0199 | `0.366 → 0.384` |
+|  | LSTM | 1.9702 | 1.9482 | -0.0220% | 0.4471 | 0.4485 | +0.0014 | `0.163 → 0.206` |
 
-### 4.3. Luận giải Khoa học từ Thực nghiệm So sánh
-1. **Tác động tích cực rõ rệt của Biến ngoại sinh lên Phân loại xu hướng (`results/figures/fig05_ablation_no_exog_vs_with_exog.png`, `fig06_yearly_performance_4_sectors.png`):**
-   - Cả 3 kiến trúc học máy/học sâu đều tăng `F1-score` và `F1-Up` trung bình khi bổ sung 8 đặc trưng ngoại sinh (**10/12 cặp Ngành × Mô hình cải thiện `F1-score`**, **11/12 cặp cải thiện `F1-Up`**).
-   - **XGBoost** hưởng lợi mạnh nhất (`Delta F1 = +0.0140`, `Delta F1-Up = +0.0315`), tăng điểm đồng loạt trên cả `4/4` ngành, đặc biệt ở **Hàng không `HVN` (`0.5052 → 0.5338`, `Accuracy` đạt `55.65%`)** và **Sắt thép `HPG` (`0.4672 → 0.4894`)**.
-   - **Ngành Dầu khí `GAS`** là ngành duy nhất cải thiện `F1-score` trên **cả 3/3 mô hình** (`SVM +0.0098`, `XGBoost +0.0046`, `LSTM +0.0290`) và giảm cả `MAPE` ở `SVM` (`-0.0227%`), phù hợp với mức độ truyền dẫn trực tiếp từ giá dầu Brent và chứng khoán quốc tế.
-2. **Sự khác biệt giữa Hồi quy giá và Phân loại xu hướng trên cửa sổ 2 năm:**
-   - Trong bài toán **Hồi quy mức giá**, trên quy mô mẫu huấn luyện ~420 phiên/cửa sổ, cấu hình **Không ngoại sinh (`28` biến)** kết hợp **XGBoost** đạt `MAPE` trung bình tốt nhất (`1.4634%`, rất sát mốc `Naive Baseline 1.4495%`). Việc thêm 8 chiều vĩ mô làm tăng nhẹ phương sai ước lượng biên độ ở các ngành ít phụ thuộc trực tiếp vào hàng hóa thế giới (như `VNM`, `HPG`), dù vẫn giúp giảm `RMSE` trung bình trên `SVM` (`0.8848 → 0.8793`) và `LSTM` (`0.8173 → 0.8167`).
-3. **Giải thích cơ chế qua `Feature Importance` (`results/figures/fig07_feature_importance_exog_vs_tech.png`):**
-   - Tại **Dầu khí (`GAS`)**, **6/12 đặc trưng đứng đầu là biến ngoại sinh** (`sp500_ret`, `vni_ret_0`, `vni_ret_5`, `vni_sma15_ratio`, `oil_ret`, `vni_rsi_14`).
-   - Tại **Sắt thép (`HPG`)**, **4 biến ngoại sinh lọt Top 12** (`vni_ret_5`, `vni_sma15_ratio`, `vni_ret_0`, `gold_ret`).
-   - Tại **Sữa (`VNM`)**, các đường trung bình trượt nội sinh (`EMA_7`, `SMA_15`, `SMA_9`) giữ vai trò chi phối, phản ánh đặc tính ổn định của nhóm tiêu dùng thiết yếu.
-4. **Phản ứng qua cú sốc đại dịch COVID-19 (`2020–2022`):**
-   - Sai số hồi quy `MAPE` tăng mạnh nhất trong giai đoạn `2020–2022` ở nhóm chu kỳ **Sắt thép `HPG` (`1.873%` so với `1.306%` ngoài dịch)** và **Dầu khí `GAS` (`1.761%` so với `1.427%`)**, duy trì ở mức cao kéo dài đối với **Hàng không `HVN` (`1.842%`)**, trong khi **Sữa `VNM` (`1.180%` so với `0.994%`)** thể hiện sức chống chịu tốt nhất.
+### 4.3. Kiểm định Ý nghĩa Thống kê
+
+So sánh ghép cặp giữa hai cấu hình trên 38 cửa sổ Ngành × Năm (`results/significance_tests.csv`). Các ngành trong cùng một năm có tương quan với nhau, nên `p` thực tế còn lớn hơn giá trị trong bảng. Chênh lệch ở đây tính trung bình trên 38 cửa sổ, còn mục 4.1 tính trung bình đều theo 4 ngành, nên hai con số lệch nhau chút ít.
+
+| Mô hình | Metric | Chênh lệch TB | Số ngành tốt lên | Số cửa sổ tốt hơn | `p` (Wilcoxon) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| SVM | MAPE (%) | +0.0095 | 2/4 | 14/38 | 0.455 |
+| SVM | Accuracy | -0.0007 | 3/4 | 20/38 | 0.803 |
+| SVM | F1-score | -0.0002 | 2/4 | 21/38 | 0.763 |
+| SVM | F1-Up | +0.0004 | 3/4 | 20/38 | 0.830 |
+| XGBoost | MAPE (%) | +0.0091 | 1/4 | 14/38 | 0.071 |
+| XGBoost | Accuracy | +0.0108 | 3/4 | 24/38 | 0.065 |
+| XGBoost | F1-score | +0.0056 | 2/4 | 19/38 | 0.922 |
+| XGBoost | F1-Up | -0.0225 | 2/4 | 15/38 | 0.141 |
+| LSTM | MAPE (%) | +0.0279 | 1/4 | 12/38 | 0.018 |
+| LSTM | Accuracy | -0.0062 | 2/4 | 8/38 | 0.266 |
+| LSTM | F1-score | +0.0029 | 3/4 | 13/38 | 0.587 |
+| LSTM | F1-Up | +0.0401 | 3/4 | 14/38 | 0.110 |
+
+### 4.4. Luận giải Kết quả
+1. **Chưa có bằng chứng biến ngoại sinh cải thiện phân loại xu hướng (`results/figures/fig05_ablation_no_exog_vs_with_exog.png`, `fig06_yearly_performance_4_sectors.png`):**
+   - `F1-score` tăng ở 7/12 cặp Ngành × Mô hình và `F1-Up` tăng ở 8/12 cặp, nhưng mức tăng trung bình chỉ từ `-0.0002` đến `+0.0063` và không có trường hợp nào đạt ý nghĩa thống kê (`p` từ `0.59` đến `0.92`).
+   - Mức tăng này còn nhỏ hơn sai khác do môi trường chạy. Chỉ đổi số luồng tính toán của XGBoost từ mặc định sang 1 luồng, `F1-score` của cấu hình 28 biến đã đổi từ `0.496` thành `0.503`.
+   - `F1-score` cao nhất là `0.511`, chỉ nhỉnh hơn mức đoán ngẫu nhiên khoảng 0,01.
+2. **Hồi quy giá: không mô hình nào thắng mốc "giá không đổi":**
+   - `MAPE` tốt nhất thuộc về **XGBoost với 28 biến** (`1.462%`), vẫn cao hơn `Naive Baseline` (`1.448%`). Cả ba mô hình đều kém `Naive` có ý nghĩa thống kê (`p < 0.001`).
+   - Thêm biến ngoại sinh làm `MAPE` trung bình tăng ở cả ba mô hình và chỉ giảm ở 4/12 cặp. Riêng với LSTM, mức xấu đi có `p = 0.018`.
+3. **Mức độ sử dụng biến ngoại sinh khác nhau theo ngành (`results/figures/fig07_feature_importance_exog_vs_tech.png`):** trong 12 biến XGBoost dùng nhiều nhất, `GAS` có 5 biến ngoại sinh (`vni_ret_0`, `vni_ret_5`, `sp500_ret`, `vni_sma15_ratio`, `vni_rsi_14`), `HPG` có 4, `HVN` có 3 và `VNM` có 1. Phần lớn là biến của `VN-Index`; giá dầu không nằm trong 12 biến đứng đầu của `GAS`. Độ quan trọng cao chỉ cho biết mô hình dùng biến đó, không chứng minh biến đó giúp dự báo tốt hơn.
+4. **Phản ứng qua cú sốc COVID-19 (`2020–2022`):** `MAPE` của XGBoost (36 biến) tăng mạnh nhất ở **Sắt thép `HPG`** (`1.876%` so với `1.306%` ngoài giai đoạn này) và **Dầu khí `GAS`** (`1.774%` so với `1.455%`); **Sữa `VNM`** tăng ít hơn (`1.177%` so với `0.993%`) và **Hàng không `HVN`** luôn ở mức cao (`1.861%` so với `1.779%`).
 
 ---
 
@@ -145,34 +165,88 @@ Bảng dưới đây đối chiếu số liệu công bố gốc với kết qu�
 
 | Mô hình | Công bố Tham chiếu (2025)<br>MAPE% / Acc / F1 | Tập Tham chiếu 7 chuỗi (`Rolling 2→1`)<br>MAPE% / Acc / F1 | 4 Nhóm ngành Mới — Không ngoại sinh (`28`)<br>MAPE% / Acc / F1 | 4 Nhóm ngành Mới — Có ngoại sinh (`36`)<br>MAPE% / Acc / F1 |
 | :--- | :---: | :---: | :---: | :---: |
-| **Baseline** | *Không báo cáo* | `1.304%` / `0.531` / `0.370` | `1.449%` / `0.533` / `0.372` | `1.449%` / `0.533` / `0.372` |
-| **SVM** | `16.966%` / `0.728` / `0.672` | `1.630%` / `0.514` / **0.507** | `1.790%` / `0.516` / **0.511** | `1.804%` / `0.519` / **0.514** |
-| **XGBoost** | `16.870%` / `0.734` / `0.677` | **1.314%** / `0.515` / `0.498` | **1.463%** / `0.520` / `0.493` | **1.469%** / **0.525** / `0.507` |
-| **LSTM** | **16.418%** / **0.791** / **0.717** | `1.443%` / **0.519** / `0.422` | `1.572%` / **0.537** / `0.434` | `1.612%` / `0.528` / `0.439` |
+| **Baseline** | *Không báo cáo* | `1.303%` / `0.531` / `0.370` | `1.448%` / `0.533` / `0.372` | `1.448%` / `0.533` / `0.372` |
+| **SVM** | `16.966%` / `0.728` / `0.672` | `1.630%` / `0.514` / `0.507` | `1.789%` / `0.516` / `0.511` | `1.798%` / `0.515` / `0.511` |
+| **XGBoost** | `16.870%` / `0.734` / `0.677` | `1.314%` / `0.515` / `0.500` | `1.462%` / `0.521` / `0.496` | `1.472%` / `0.531` / `0.503` |
+| **LSTM** | `16.418%` / `0.791` / `0.717` | `1.442%` / `0.519` / `0.422` | `1.569%` / `0.537` / `0.434` | `1.595%` / `0.531` / `0.437` |
 
-- **Cải thiện vượt bậc về sai số dự báo giá (`MAPE` giảm hơn 10 lần):** Nhờ chuyển bài toán hồi quy sang miền dừng `Log-Return` và khôi phục giá qua hàm mũ thay vì dự báo trực tiếp mức giá không dừng, `MAPE` giảm từ `16.4% – 17.0%` xuống chỉ còn **`1.31% – 1.80%`**.
-- **Tính trung thực thống kê ở nhiệm vụ phân loại:** Trong nghiên cứu tham chiếu (Mục IV, trang 32–33), bước chuẩn hóa dữ liệu được thực hiện trên toàn bộ tập quan sát trước khi tách Train/Validation/Test, gây hiện tượng rò rỉ thông tin phân phối tương lai và đẩy chỉ số phân loại lên `0.67 – 0.72`. Khi chuẩn hóa độc lập nghiêm ngặt trong từng cửa sổ `Train`, mức `F1-score` thực tế đạt **`0.50 – 0.53`** (vượt xa `Majority Baseline ~ 0.37`), nhất quán trên cả tập 7 chuỗi cũ lẫn tập 4 nhóm ngành mới.
-- **Đánh đổi quy mô mẫu trên cửa sổ ngắn 2 năm:** Khi thu hẹp tập huấn luyện xuống ~420 phiên/cửa sổ để thích ứng nhanh với biến động chế độ thị trường, các mô hình học máy dạng bảng (**XGBoost** ở hồi quy và **SVM / XGBoost** ở phân loại) vượt trội hơn mạng **LSTM** cả về độ ổn định lẫn tốc độ tính toán.
+- **Không nên đọc chênh lệch `MAPE` như một cải thiện về năng lực dự báo.** `MAPE` ở đây chỉ `1.31% – 1.80%` so với `16.4% – 17.0%` của bài báo, nhưng riêng cách đoán "giá không đổi" cho phiên kế tiếp đã đạt `1.303%` trên 7 chuỗi tham chiếu. Mức thấp này chủ yếu đến từ việc dự báo một phiên qua miền `Log-Return`, vốn bám sát giá hiện tại.
+- **Chỉ số phân loại thấp hơn bài báo khi chuẩn hóa riêng trong từng cửa sổ `Train`:** `F1-score` đạt `0.42 – 0.51`, xấp xỉ hoặc thấp hơn mức đoán ngẫu nhiên (`0.501`), so với `0.67 – 0.72` của bài báo. Bài báo (Mục IV, trang 32–33) mô tả bước chuẩn hóa trên toàn bộ tập quan sát trước khi tách Train/Validation/Test. Đây là một nguồn rò rỉ thông tin có thể góp phần tạo ra chênh lệch, nhưng nghiên cứu này chưa tái lập quy trình đó để khẳng định.
+- **So sánh giữa các mô hình trên cửa sổ 2 năm:** XGBoost có `MAPE` thấp nhất trong ba mô hình, SVM có `F1-score` cao nhất. LSTM kém ổn định hơn trên quy mô khoảng 420 phiên huấn luyện và thường nghiêng về một lớp (`F1-Up` thấp).
 
 ---
 
-## 6. Mở rộng Tối ưu Mô hình (Notebook 03) và Hệ thống Trực quan Real-time (`app.py`)
+## 6. Mở rộng Tối ưu Mô hình (Notebook 03), Ứng dụng (`app.py`) và Dự báo Rủi ro
 
 ### 6.1. Tối ưu Hồi quy (`t+1`) & Mở rộng Phân loại Xu hướng theo Tuần (`5D`)
-Kết quả từ `03_toi_uu_hoi_quy_va_phan_loai_nang_cao.ipynb` (`results_optimized/`) khẳng định hiệu quả rõ rệt khi khắc phục 4 nút thắt kỹ thuật:
-- **Tối ưu Hồi quy & Ổn định Phân loại (`t+1`):** Tinh gọn đa cộng tuyến (`28 → 15`, `36 → 23`), áp dụng `Huber/Pseudo-Huber`, ngưỡng ràng buộc an toàn và **`Pooled LSTM` gộp đa ngành** giúp giảm `MAPE` của `SVM` từ `1.804% → 1.460%`, `LSTM` từ `1.612% → 1.460%` (`F1` tăng `0.439 → 0.495`, `F1-Up` tăng `0.224 → 0.443`, `0/38` cửa sổ sập lớp), `XGBoost` thắng `Naive RMSE` ở `17/38` cửa sổ và **`Ensemble` đạt `MAPE = 1.455%`, `RMSE = 0.7534`** (ngoại sinh cải thiện `RMSE` đồng loạt trên `4/4` mô hình).
-- **Mở rộng Phân loại theo Tuần (`5 phiên`, `Purged Gap = 5`) & Lọc độ tin cậy nhân quả:** Trên khung `1D Causal Top-40% Conf` (hoàn toàn nhân quả tại thời điểm suy luận), `Ensemble` đạt `Accuracy = 52.72%` (`+1.85%` so với Baseline) và `LSTM` đạt `ROC-AUC = 0.5261`; trên khung tuần `5D Clear-Move (|r_5d| >= 2.0%)`, `SVM` đạt `Accuracy = 52.66%` (`+3.34%` so với Baseline `49.32%`), `F1 = 0.5103` và `F1-Up = 0.5383`.
+Kết quả từ `03_toi_uu_hoi_quy_va_phan_loai_nang_cao.ipynb` (`results_optimized/`):
 
-### 6.2. Hệ thống Ứng dụng Web Real-time & Dự báo (`app.py`)
-Ứng dụng web xây dựng bằng **Streamlit + Plotly + DNSE Live API** gồm 4 màn hình chức năng tách biệt:
-1. **Biểu đồ Chứng khoán Real-time:** bảng giá ticker trực tiếp (`VNINDEX, VNM, HPG, GAS, HVN`), biểu đồ nến Nhật tương tác đa khung (`1m, 5m, 15m, 30m, 1H, 1D, 1W`) tự động làm mới (*auto-refresh*), tích hợp khối lượng, `EMA/SMA/Bollinger Bands`, `RSI/MACD` và bảng vĩ mô quốc tế.
-2. **Bài toán 1 — Dự báo Giá (Hồi quy):** huấn luyện trực tiếp `XGBoost` và `PyTorch LSTM` trên cửa sổ 2 năm gần nhất để dự báo $\hat{P}_{t+1}$ và kiểm chứng trực quan 60 phiên gần nhất.
-3. **Bài toán 2 — Dự báo Xu hướng (Phân loại):** cho phép chuyển đổi giữa dự báo **theo ngày (`1D`)** và **theo tuần (`5D`)**, hiển thị xác suất $P(\text{Tăng})$ dạng đồng hồ trực quan và `Top 12 Feature Importance`.
-4. **EDA Đuôi dày (*Fat Tails*) & Đối chiếu VJOL 2025:** biểu đồ so sánh phân phối thực tế với phân phối chuẩn lý thuyết, bảng 36 đầu vào và đối chứng công bố 2025.
+**Phần A: tối ưu dự báo 1 phiên** (tinh gọn `36 → 23` biến, `Huber/Pseudo-Huber`, ngưỡng có ràng buộc, `Pooled LSTM` gộp đa ngành):
+- **Sai số giảm rõ so với trước tối ưu:** `MAPE` của SVM giảm `1.798% → 1.457%`, LSTM giảm `1.595% → 1.459%`. `Ensemble` đạt `MAPE = 1.454%` và `RMSE = 0.7460`.
+- **Nhưng vẫn chưa thắng `Naive`** (`MAPE = 1.448%`, `RMSE = 0.7453`). Cải thiện đến từ việc kéo dự báo về gần 0. XGBoost và `Ensemble` thắng `Naive` về `RMSE` ở 16/38 cửa sổ.
+- **Hết hiện tượng chỉ đoán một lớp:** 0/38 cửa sổ có `F1-Up = 0`. LSTM hưởng lợi nhiều nhất (`F1-score` `0.437 → 0.493`, `F1-Up` `0.228 → 0.452`).
+- **`Accuracy` của cả 4 mô hình (`51.3% – 52.3%`) vẫn thấp hơn `Majority Baseline` (`53.3%`).**
+- **Biến ngoại sinh:** `RMSE` trung bình giảm ở 4/4 mô hình, nhưng rất nhỏ và không có khác biệt nào đạt ý nghĩa thống kê (`p` từ `0.12` đến `0.92` trên `RMSE`, `F1-score` và `ROC-AUC`).
+
+**Phần B: các kịch bản phân loại khác** (`Purged Walk-Forward`). `Accuracy` được so với `Majority Baseline` trên **đúng những phiên mô hình có phát tín hiệu**:
+
+| Kịch bản | Mô hình | Độ phủ | Accuracy | Baseline cùng phiên | Chênh lệch | `p` |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| 1 phiên, chỉ phiên có biên độ từ 0.5% | SVM | 70% | 51.51% | 49.86% | +1.66 điểm % | 0.064 |
+| 1 phiên, chỉ phiên có biên độ từ 0.5% | Ensemble | 70% | 51.70% | 49.86% | +1.84 điểm % | 0.090 |
+| 1 phiên, lọc tin cậy | SVM | 46% | 51.78% | 49.44% | +2.34 điểm % | 0.078 |
+| 1 phiên, lọc tin cậy | Ensemble | 46% | 53.69% | 49.87% | +3.82 điểm % | 0.022 |
+| 5 phiên, mọi phiên | SVM | 100% | 51.25% | 51.04% | +0.21 điểm % | 0.981 |
+| 5 phiên, mọi phiên | Ensemble | 100% | 50.80% | 51.04% | -0.24 điểm % | 0.712 |
+| 5 phiên, chỉ phiên có biên độ từ 2.0% | SVM | 55% | 52.63% | 49.36% | +3.27 điểm % | 0.036 |
+| 5 phiên, chỉ phiên có biên độ từ 2.0% | Ensemble | 55% | 51.99% | 49.36% | +2.63 điểm % | 0.026 |
+
+- Kịch bản lọc tin cậy lấy mức cắt từ tập `Validation`, nên dùng được trong thực tế. Đổi lại, độ phủ không cố định ở 40% mà dao động từ 9% đến 79% tùy cửa sổ và mô hình.
+- `Ensemble` với bộ lọc tin cậy cho kết quả tốt nhất (`53.7%` so với `49.9%`). Tuy nhiên đây là kết quả cao nhất trong 16 phép so sánh; nếu hiệu chỉnh cho số phép thử (Bonferroni), `p = 0.022` thành khoảng `0.35`, không còn ý nghĩa thống kê. Vì vậy chỉ nên coi là gợi ý cần kiểm chứng thêm.
+- Hai kịch bản lọc theo biên độ chọn phiên dựa trên **biến động đã xảy ra sau đó**, nên chỉ dùng để phân tích, không thể áp dụng khi giao dịch.
+- Khi dự báo xu hướng 5 phiên trên mọi phiên, không mô hình nào khác biệt rõ với `Baseline`.
+
+### 6.2. Hệ thống Ứng dụng Web và Dự báo Hằng ngày (`app.py`)
+Ứng dụng xây dựng bằng **Streamlit + Plotly**, dữ liệu từ DNSE và Yahoo Finance, gồm 6 trang: Tổng quan, Biểu đồ, Dự báo giá, Xu hướng, Rủi ro và Phân tích. Phần tính toán nằm trong `forecast_engine.py` và hoạt động như sau:
+1. **Chỉ dự báo từ phiên đã đóng cửa** (sau 15:00). Giá real-time chỉ dùng để hiển thị.
+2. **Huấn luyện lại sau mỗi 5 phiên giao dịch** trên 500 phiên gần nhất. Giữa hai lần huấn luyện, ứng dụng dùng mô hình đã lưu, nên mọi trang cho cùng một kết quả.
+3. **Kiểm chứng trên 60 phiên gần nhất** bằng một mô hình riêng chỉ học dữ liệu trước đó. Tín hiệu chuyển xám kèm lý do khi mô hình không hơn cách đoán theo số đông.
+4. **Nhật ký dự báo thật:** mỗi dự báo được ghi trước khi biết kết quả và tự chấm khi đến hạn, làm cơ sở đánh giá ngoài mẫu về sau.
+
+### 6.3. Dự báo Rủi ro 5 Phiên (`kiem_chung_rui_ro.py`)
+Vì chiều tăng/giảm gần như không dự báo được (mục 4 và 6.1), phần này chuyển sang câu hỏi khác: **giá có thể dao động mạnh đến đâu trong 5 phiên tới?** Mô hình là hồi quy tuyến tính kiểu HAR trên logarit của biến động 1, 5 và 22 phiên gần nhất, tính từ biên độ cao–thấp và từ log-return. Khoảng giá lấy từ phân vị thực nghiệm của log-return chia cho biến động dự báo. Cách kiểm chứng giữ nguyên khung `2 năm → 1 năm`, bỏ 5 phiên cuối của tập học để nhãn không chồng lấn, trên 7 cổ phiếu (`results/risk_5d_walkforward.csv`):
+
+| Mã | Sai số mô hình (%) | Sai số mốc trung bình (%) | AUC phiên biến động mạnh | Độ phủ khoảng 80% (%) | Độ phủ khoảng cố định (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `VNM` | 0.518 | 0.595 | 0.643 | 79.4 | 79.3 |
+| `HPG` | 0.673 | 0.803 | 0.632 | 77.3 | 79.1 |
+| `GAS` | 0.721 | 1.019 | 0.674 | 79.7 | 78.3 |
+| `HVN` | 0.891 | 1.039 | 0.636 | 78.5 | 80.1 |
+| `SSI` | 0.757 | 1.031 | 0.720 | 78.0 | 75.6 |
+| `VCB` | 0.590 | 0.714 | 0.669 | 79.5 | 79.4 |
+| `STB` | 0.784 | 0.980 | 0.673 | 78.5 | 77.5 |
+| **Trung bình** | **0.705** | **0.883** | **0.664** | **78.7** | **78.5** |
+
+| Mức rủi ro dự báo | Số phiên | Biên độ TB sau 5 phiên | Độ phủ khoảng 80% | Độ phủ khoảng cố định | Khả năng giảm >5%: dự báo | Thực tế |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Thấp** | 6.982 | 2.6% | 79.7% | 89.3% | 6.1% | 6.2% |
+| **Trung bình** | 5.555 | 3.5% | 78.9% | 77.2% | 10.1% | 9.7% |
+| **Cao** | 4.325 | 4.6% | 77.0% | 62.7% | 14.0% | 14.3% |
+
+- Mô hình có sai số thấp hơn mốc "luôn đoán bằng mức trung bình" ở **63/68** cửa sổ. `AUC` nhận diện các phiên biến động mạnh đạt trung bình **0.664**, trong khi `ROC-AUC` của bài toán tăng/giảm chỉ quanh `0.50 – 0.53`.
+- Khả năng giảm hơn 5% mà mô hình đưa ra khớp với tần suất thực tế ở cả ba mức rủi ro.
+- Lợi ích rõ nhất là khi thị trường biến động: ở mức rủi ro Cao, khoảng giá theo biến động phủ `77.0%` số lần, còn khoảng cố định chỉ phủ `62.7%`.
+- **Giới hạn:** mô hình không cho biết chiều giá. Khoảng 80% trên thực tế phủ hơi thấp hơn 80%, và lợi thế so với mốc trung bình khác nhau giữa các mã.
 
 ---
 
-## 7. Kết luận và Khuyến nghị Cấu hình Mô hình
+## 7. Kết luận
 
-1. **Đối với bài toán Dự báo mức giá đóng cửa (`Regression`):** Cấu hình **XGBoost kết hợp 28 đặc trưng kỹ thuật nội sinh** trên cơ chế bước nhảy `2 năm → 1 năm` cho hiệu quả tối ưu nhất (`MAPE` trung bình `1.463%` trên 4 ngành, `1.050%` trên ngành Sữa `VNM`), tránh được nhiễu đa chiều trên cửa sổ huấn luyện ngắn.
-2. **Đối với bài toán Dự báo xu hướng biến động (`Classification`):** Cấu hình **36 đặc trưng Đa biến (tích hợp biến ngoại sinh `VN-Index`, tỷ giá và hàng hóa quốc tế đã căn chỉnh múi giờ) kết hợp SVM hoặc XGBoost** mang lại độ cân bằng hai chiều Tăng/Giảm cao nhất (`F1-score` đạt `0.5145` với SVM và `0.5067` với XGBoost; riêng Hàng không `HVN` đạt `0.5338`, Sữa `VNM` đạt `0.5179`, Sắt thép `HPG` đạt `0.5165`, Dầu khí `GAS` đạt `0.5026`).
+1. **Dự báo giá đóng cửa phiên kế tiếp:** chưa mô hình nào tốt hơn cách đoán "giá không đổi". Trong các mô hình cơ sở, **XGBoost với 28 biến nội sinh** gần mốc này nhất (`1.462%` so với `1.448%`); sau tối ưu, `Ensemble` thu hẹp khoảng cách còn khoảng `0.005` điểm %.
+2. **Dự báo xu hướng tăng/giảm:** `F1-score` tốt nhất khoảng `0.51 – 0.52`, sát mức đoán ngẫu nhiên. Kết quả này phù hợp với giả thuyết rằng giá quá khứ và biến vĩ mô công khai chứa rất ít thông tin về chiều giá ngắn hạn.
+3. **Biến ngoại sinh:** sau khi căn chỉnh đúng thời điểm có dữ liệu, chưa có bằng chứng thống kê cho thấy 8 biến ngoại sinh giúp dự báo tốt hơn.
+4. **Mức độ rủi ro dự báo được:** mô hình biến động 5 phiên tốt hơn mốc trung bình ở phần lớn cửa sổ và cho xác suất giảm mạnh sát thực tế (mục 6.3). Đây là phần có giá trị ứng dụng rõ nhất của nghiên cứu.
+
+**Hạn chế:** chỉ nghiên cứu 4 cổ phiếu đại diện ngành (7 cổ phiếu ở phần rủi ro), chưa tính phí giao dịch, và số cửa sổ kiểm thử còn ít nên khó phát hiện những khác biệt nhỏ. Kết quả XGBoost ở Notebook 02 có thể thay đổi nhẹ giữa các máy do số luồng tính toán. Nội dung báo cáo chỉ phục vụ nghiên cứu, không phải khuyến nghị đầu tư.
+
+**Ghi chú phiên bản (29/12/2026):** bản này sửa hai lỗi nhìn trước tương lai: (1) tỷ giá `USD/VND` trước đây ghép cùng ngày dù chỉ chốt sau giờ đóng cửa Việt Nam; (2) ngưỡng lọc tin cậy trước đây tính trên cả năm kiểm thử. Cấu hình 28 biến không bị ảnh hưởng. Sau khi sửa, mức tăng `F1-score` nhờ biến ngoại sinh giảm từ `+0.011` xuống `+0.006` với XGBoost và từ `+0.003` về khoảng `0` với SVM.
