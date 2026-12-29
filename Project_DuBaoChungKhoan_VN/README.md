@@ -73,11 +73,11 @@ Project_DuBaoChungKhoan_VN/
 cd Project_DuBaoChungKhoan_VN
 ..\.venv\Scripts\streamlit.exe run app.py
 ```
-Ứng dụng gồm 6 trang: **Tổng quan**, **Biểu đồ** (nến real-time từ DNSE), **Dự báo giá** (`t+1 → t+5`), **Xu hướng** (1 và 5 phiên, kèm nhật ký dự báo thật), **Rủi ro** (mức dao động 5 phiên tới) và **Phân tích**.
+Giao diện theo kiểu bảng giá chứng khoán, gồm 6 trang: **Cổ phiếu** (biểu đồ nến từ DNSE, danh mục theo dõi, tóm tắt dự báo), **Bảng giá** (trần, sàn, tham chiếu của danh mục), **Dự báo giá** (`t+1 → t+5`), **Xu hướng** (1 và 5 phiên, kèm nhật ký dự báo thật), **Rủi ro** (mức dao động 5 phiên tới) và **Nghiên cứu**. Trong giờ giao dịch, giá tự cập nhật mỗi 30 giây. Giá trần/sàn chỉ tính cho các mã HOSE có trong danh sách của app (biên độ 7%). Danh mục theo dõi lưu ở `live/watchlist.json`.
 
 Cách mô hình trong app hoạt động:
-- **Dữ liệu:** dự báo chỉ dùng nến ngày đã đóng cửa (sau 15:00). Giá real-time chỉ hiển thị ở dải giá và trang Biểu đồ.
-- **Huấn luyện:** mỗi mã được train ở lần dự báo đầu tiên (khoảng 30–60 giây), lưu vào `models/`, rồi train lại sau mỗi 5 phiên giao dịch.
+- **Dữ liệu:** dự báo chỉ dùng nến ngày đã đóng cửa (sau 15:00). Giá real-time chỉ để hiển thị (dải chỉ số, bảng giá, biểu đồ), không đưa vào mô hình.
+- **Huấn luyện:** mỗi mã được train ở lần dự báo đầu tiên (khoảng 30–60 giây; ở trang Cổ phiếu phải bấm nút “Dự báo giá”), lưu vào `models/`, rồi train lại sau mỗi 5 phiên giao dịch.
 - **Nhật ký:** mỗi dự báo được ghi vào `live/forecast_log.sqlite` trước khi biết kết quả và tự chấm khi đến hạn.
 - **Rủi ro:** ước lượng giá dao động mạnh đến đâu trong 5 phiên tới, không đoán chiều. Mô hình nhẹ, tính trong vài giây cho mọi mã có khoảng 280 phiên trở lên, không cần train trước. Các khoảng giá 80%/95% ở mọi trang đều lấy từ đây. Kiểm chứng lại bằng `kiem_chung_rui_ro.py`.
 - `models/` và `live/` là dữ liệu của từng máy nên không đưa lên Git. Hãy sao lưu `live/` nếu muốn giữ nhật ký.

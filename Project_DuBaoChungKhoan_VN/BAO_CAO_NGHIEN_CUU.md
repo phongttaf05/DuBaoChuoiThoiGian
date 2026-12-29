@@ -207,7 +207,7 @@ Kết quả từ `03_toi_uu_hoi_quy_va_phan_loai_nang_cao.ipynb` (`results_optim
 - Khi dự báo xu hướng 5 phiên trên mọi phiên, không mô hình nào khác biệt rõ với `Baseline`.
 
 ### 6.2. Hệ thống Ứng dụng Web và Dự báo Hằng ngày (`app.py`)
-Ứng dụng xây dựng bằng **Streamlit + Plotly**, dữ liệu từ DNSE và Yahoo Finance, gồm 6 trang: Tổng quan, Biểu đồ, Dự báo giá, Xu hướng, Rủi ro và Phân tích. Phần tính toán nằm trong `forecast_engine.py` và hoạt động như sau:
+Ứng dụng xây dựng bằng **Streamlit + Plotly**, dữ liệu từ DNSE và Yahoo Finance, giao diện theo kiểu bảng giá chứng khoán với 6 trang: Cổ phiếu, Bảng giá, Dự báo giá, Xu hướng, Rủi ro và Nghiên cứu. Phần tính toán nằm trong `forecast_engine.py` và hoạt động như sau:
 1. **Chỉ dự báo từ phiên đã đóng cửa** (sau 15:00). Giá real-time chỉ dùng để hiển thị.
 2. **Huấn luyện lại sau mỗi 5 phiên giao dịch** trên 500 phiên gần nhất. Giữa hai lần huấn luyện, ứng dụng dùng mô hình đã lưu, nên mọi trang cho cùng một kết quả.
 3. **Kiểm chứng trên 60 phiên gần nhất** bằng một mô hình riêng chỉ học dữ liệu trước đó. Tín hiệu chuyển xám kèm lý do khi mô hình không hơn cách đoán theo số đông.
