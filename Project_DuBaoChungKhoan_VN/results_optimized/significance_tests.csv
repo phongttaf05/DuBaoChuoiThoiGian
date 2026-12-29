@@ -1,0 +1,41 @@
+So sánh,Model,Metric,Chênh lệch TB,Số cửa sổ tốt hơn,p (Wilcoxon)
+Phần A: có vs không ngoại sinh,Ensemble,F1-score,-0.005599451483667107,22/38,0.9200846219318919
+Phần A: có vs không ngoại sinh,LSTM,F1-score,-0.0044487752220893646,16/38,0.3069165013221209
+Phần A: có vs không ngoại sinh,SVM,F1-score,0.006854468936534176,24/38,0.12162272310524713
+Phần A: có vs không ngoại sinh,XGBoost,F1-score,0.011177300698988249,19/38,0.3279708704649238
+Phần A: có vs không ngoại sinh,Ensemble,RMSE,-0.00028243143644215036,20/38,0.4045627222803887
+Phần A: có vs không ngoại sinh,LSTM,RMSE,-0.00015637759886593777,16/38,0.7415718131742324
+Phần A: có vs không ngoại sinh,SVM,RMSE,-0.0021226744643334395,20/38,0.2738128184355446
+Phần A: có vs không ngoại sinh,XGBoost,RMSE,-0.0006568768720307637,20/38,0.21327199008742925
+Phần A: có vs không ngoại sinh,Ensemble,ROC-AUC,0.0031411355542774423,22/38,0.5276603975362377
+Phần A: có vs không ngoại sinh,LSTM,ROC-AUC,0.0038075725486680133,20/38,0.6359534989387612
+Phần A: có vs không ngoại sinh,SVM,ROC-AUC,0.0017551409720693782,22/38,0.6986183478147723
+Phần A: có vs không ngoại sinh,XGBoost,ROC-AUC,0.0016503627476892543,17/38,0.8634356520196889
+Phần A: mô hình vs Baseline,Ensemble,Accuracy,-0.010860552000898922,15/38,0.11664886303163696
+Phần A: mô hình vs Baseline,LSTM,Accuracy,-0.018366207672049106,16/38,0.1274978887633794
+Phần A: mô hình vs Baseline,SVM,Accuracy,-0.009286509135412577,14/38,0.264642541571786
+Phần A: mô hình vs Baseline,XGBoost,Accuracy,-0.011836692129601903,12/38,0.0915825286410023
+Phần A: mô hình vs Baseline,Ensemble,MAPE (%),0.005444708036249859,7/38,6.784025754313916e-05
+Phần A: mô hình vs Baseline,LSTM,MAPE (%),0.011239700523384044,3/38,7.240305421873927e-08
+Phần A: mô hình vs Baseline,SVM,MAPE (%),0.008482121581088254,8/38,5.8272496971767396e-05
+Phần A: mô hình vs Baseline,XGBoost,MAPE (%),0.006260594236224326,12/38,0.002971113812236581
+Phần A: mô hình vs Baseline,Ensemble,RMSE,0.0007565595905236565,16/38,0.05683857129042735
+Phần A: mô hình vs Baseline,LSTM,RMSE,0.0025128527936277125,9/38,6.289036537054926e-05
+Phần A: mô hình vs Baseline,SVM,RMSE,0.0018167920946646086,13/38,0.014845291603705846
+Phần A: mô hình vs Baseline,XGBoost,RMSE,0.0008892711647621516,16/38,0.3208534175355453
+Phần B: 1D Causal Top-40% Conf vs Baseline cùng phiên,Ensemble,Accuracy,0.03899076199565093,21/38,0.02167496397100788
+Phần B: 1D Causal Top-40% Conf vs Baseline cùng phiên,LSTM,Accuracy,0.004299691537433855,14/38,0.879284305885663
+Phần B: 1D Causal Top-40% Conf vs Baseline cùng phiên,SVM,Accuracy,0.024364470179092823,21/38,0.07847369408535909
+Phần B: 1D Causal Top-40% Conf vs Baseline cùng phiên,XGBoost,Accuracy,0.0025977339344556982,20/38,0.7185920334210805
+Phần B: 1D Clear-Move (|r|>=0.5%) vs Baseline cùng phiên,Ensemble,Accuracy,0.019414374784059198,21/38,0.0896575048881351
+Phần B: 1D Clear-Move (|r|>=0.5%) vs Baseline cùng phiên,LSTM,Accuracy,0.010845711644133374,24/38,0.16567037058848655
+Phần B: 1D Clear-Move (|r|>=0.5%) vs Baseline cùng phiên,SVM,Accuracy,0.018506466107185992,23/38,0.063600240683726
+Phần B: 1D Clear-Move (|r|>=0.5%) vs Baseline cùng phiên,XGBoost,Accuracy,0.01431024366364118,24/38,0.06604218096583189
+Phần B: 5D Clear-Move (|r|>=2.0%) vs Baseline cùng phiên,Ensemble,Accuracy,0.027513868399151785,24/36,0.025674822077048517
+Phần B: 5D Clear-Move (|r|>=2.0%) vs Baseline cùng phiên,LSTM,Accuracy,-0.0012607504550209902,20/36,0.8059244243340254
+Phần B: 5D Clear-Move (|r|>=2.0%) vs Baseline cùng phiên,SVM,Accuracy,0.034184460018906376,22/36,0.035768118047816544
+Phần B: 5D Clear-Move (|r|>=2.0%) vs Baseline cùng phiên,XGBoost,Accuracy,0.010224471666283581,19/36,0.7740053430898115
+Phần B: 5D Full Trend (100% cov) vs Baseline cùng phiên,Ensemble,Accuracy,-0.0025016958202285808,19/38,0.711518287202981
+Phần B: 5D Full Trend (100% cov) vs Baseline cùng phiên,LSTM,Accuracy,-0.0077610327751674035,17/38,0.5297141773591767
+Phần B: 5D Full Trend (100% cov) vs Baseline cùng phiên,SVM,Accuracy,0.001526916376928767,17/38,0.9811983224615927
+Phần B: 5D Full Trend (100% cov) vs Baseline cùng phiên,XGBoost,Accuracy,-0.012840267436388199,15/38,0.41279519225066696

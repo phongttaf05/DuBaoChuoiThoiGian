@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+# Sinh ra khi chạy app / cap_nhat_hang_ngay.py
+models/
+live/

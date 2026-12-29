@@ -1,0 +1,22 @@
+# Giao diện tối theo kiểu bảng giá chứng khoán. Các màu này phải khớp với bảng màu C trong app.py.
+[theme]
+base = "dark"
+primaryColor = "#4C8DFF"
+backgroundColor = "#0E1218"
+secondaryBackgroundColor = "#1C222D"
+textColor = "#DCE1EA"
+borderColor = "#28303D"
+greenTextColor = "#16C784"
+redTextColor = "#FF5B6E"
+yellowTextColor = "#E8B93A"
+violetTextColor = "#C77DFF"
+blueTextColor = "#38BDF8"
+grayTextColor = "#8B96A8"
+dataframeHeaderBackgroundColor = "#161B24"
+baseFontSize = 14
+baseRadius = "4px"
+buttonRadius = "4px"
+font = "sans serif"
+
+[client]
+toolbarMode = "viewer"
